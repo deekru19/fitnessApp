@@ -1,0 +1,115 @@
+You are an expert full-stack developer. Build a complete small web application and get it running on Replit. The app is for a simple company step challenge.
+
+High-level goal:
+Create a single web page where:
+1) Employees from my company can register by connecting their Google Fit.
+2) The app fetches their step count from Google Fit every day automatically.
+3) The same page shows a leaderboard and a few simple visualizations of step counts.
+
+Keep the implementation simple and focused. No need to over-engineer or create a complex folder structure. Just make it clean, readable, and easy to run on Replit.
+
+Core user flows and behavior:
+
+1. Landing/dashboard page:
+- One main page that works on desktop and mobile.
+- At the top, show a short title and description, e.g. “Company Step Leaderboard”.
+- Show a registration section where new users can sign up.
+- Show a leaderboard section where I can see step counts of all registered users.
+
+2. Registration flow:
+- A simple form with:
+  - Name
+  - Work email (just a text field, but treat it as their identity)
+  - Optional: team/department (text or dropdown)
+- After they fill the form, they must connect their Google account and grant access to Google Fit step data.
+- Use a “Connect with Google / Connect Google Fit” button to trigger the authorization.
+- If they decline or the authorization fails, show a clear message and keep them unregistered.
+- On successful registration:
+  - Store the user info.
+  - Store the necessary tokens to access Google Fit step data later (access and refresh tokens, or equivalent).
+  - Fetch their current step count for today and show a confirmation that they are registered.
+
+3. Google Fit integration (steps only):
+- Only focus on step counts (no other metrics).
+- Use the official Google Fit API to:
+  - Ask for permission to read the user’s step count.
+  - Fetch daily step counts per user.
+- Once a user is registered, the app should be able to:
+  - Fetch today’s steps.
+  - Fetch the last 7 days of steps (if possible).
+- Make the integration as realistic as possible:
+  - Assume I will create a Google Cloud project, enable Google Fit / Fitness API, and provide client ID, client secret, and redirect URL.
+  - In the code or README, clearly list:
+    - What environment variables I need to set (e.g. GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, APP_BASE_URL, etc.).
+    - A very short, simple checklist of how to set up Google Fit API access.
+
+4. Data storage:
+- Use any simple database or built-in storage that works well on Replit.
+- Persist:
+  - User profile: id, name, email, team (optional).
+  - Google account identifier needed to call Google Fit.
+  - Access and refresh tokens (or equivalent) required to call Google Fit again.
+  - Daily step counts per user: date, steps, and user id.
+- Design it so that:
+  - When I restart the Replit, the data is not lost (within Replit’s usual constraints).
+  - The app can read past stored data and rebuild the leaderboard.
+
+5. Daily automatic sync:
+- Once a user is registered, their step count should update automatically every day without manual action.
+- Implement a simple server-side mechanism that:
+  - Once per day, goes through all registered users.
+  - Uses their stored tokens to fetch the latest daily step counts from Google Fit.
+  - Stores or updates the step counts in the database.
+- If a true cron job is not possible on Replit:
+  - Implement a lightweight scheduler that runs in the backend while the app is running (for example, a timer or background loop that checks whether a new day has started).
+- Also provide a “Refresh now” button on the page that:
+  - Triggers a manual sync of steps for all users (or at least for the current user) in case I want to see updated values immediately.
+- Handle token expiry gracefully by using the refresh token to get a new access token.
+
+6. Leaderboard and visuals:
+- On the main page, show:
+  - A table listing all users with:
+    - Name
+    - Team (if provided)
+    - Today’s steps
+    - Total steps (sum of all stored days)
+  - Sort the leaderboard by today’s steps by default (highest first).
+- Also include at least one simple chart:
+  - For example, a bar chart showing today’s steps per user.
+- The UI can be simple but should look neat:
+  - Clean layout, clear headings, and readable fonts.
+  - Use basic styling (plain CSS or simple framework) so it looks like a small polished internal tool, not a bare-bones test page.
+
+7. Error states and messaging:
+- If Google Fit authorization fails, show a clear error message and allow the user to try again.
+- If step sync fails for a user (e.g. invalid tokens), mark that user appropriately (e.g. show “Sync error” in the leaderboard).
+- Validate the registration form for required fields (name, email) and show simple inline error messages when they are missing.
+
+8. Non-technical clarity:
+- I don’t need details about code architecture or folder layout in the UI; just keep the structure reasonable and conventional so the app is maintainable.
+- Focus on delivering:
+  - A working web page.
+  - A working registration + Google Fit connection flow.
+  - Automatic and manual sync of step counts.
+  - A leaderboard and simple chart that update based on stored data.
+
+9. Running on Replit:
+- Make sure the app:
+  - Starts a web server on the default port used by Replit.
+  - Serves the single-page frontend and exposes necessary API endpoints.
+- Include:
+  - A short “How to run” section in comments or a README explaining:
+    - How to set required environment variables for Google Fit.
+    - How to start the app on Replit (ideally just clicking “Run”).
+    - Any additional manual step I need to perform for the first time (for example, setting the redirect URL in the Google Cloud console).
+
+Deliverables:
+- All necessary code for backend and frontend.
+- Data models or storage setup.
+- Google Fit integration for reading steps.
+- Daily automatic sync logic and a manual “Refresh now” control.
+- A single-page UI with:
+  - Registration section.
+  - Leaderboard table.
+  - Basic steps chart.
+- Clear minimal setup instructions as described above.
